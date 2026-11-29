@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volleyball Admin Login</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.admin-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.admin-modal-content {
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+}
+</style>
+</head>
+<body>
+
+<div id="adminModal" class="admin-modal" style="display: none;">
+  <div class="admin-modal-content card">
+    <h2>Admin Login</h2>
+    <input type="password" id="adminPassword" placeholder="Enter admin password" maxlength="50">
+    <button class="primary" onclick="verifyAdmin()">Unlock</button>
+    <p id="adminError" style="color: #ef4444; margin-top: 10px; display: none;">Incorrect password</p>
+    <button style="background: #64748b; margin-top: 10px;" onclick="exitAdminMode()">Cancel</button>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+<script>
+let isAdmin = false;
+
+function checkAdminMode() {
+  isAdmin = localStorage.getItem('volleyball_isAdmin') === 'true';
+  if (isAdmin) {
+    showAdminPanel();
+  } else {
+    showLoginPrompt();
+  }
+}
+
+function showLoginPrompt() {
+  const modal = document.getElementById('adminModal');
+  modal.style.display = 'block';
+}
+
+function verifyAdmin() {
+  const password = document.getElementById('adminPassword').value;
+  const errorEl = document.getElementById('adminError');
+
+  firebaseConfig().ADMIN_PASSWORD && password === ADMIN_PASSWORD
+    ? unlockAdmin()
+    : (errorEl.style.display = 'block');
+}
+
+function unlockAdmin() {
+  isAdmin = true;
+  localStorage.setItem('volleyball_isAdmin', 'true');
+  document.getElementById('adminModal').style.display = 'none';
+  showAdminPanel();
+}
+
+function exitAdminMode() {
+  localStorage.setItem('volleyball_isAdmin', 'false');
+  isAdmin = false;
+  document.getElementById('adminModal').style.display = 'none';
+}
+
+function showAdminPanel() {
+  const addForm = document.querySelector('.card:nth-child(1)');
+  addForm.style.display = 'block';
+
+  const adminBtn = document.createElement('button');
+  adminBtn.textContent = 'Exit Admin';
+  adminBtn.onclick = exitAdminMode;
+  addForm.appendChild(adminBtn);
+}
+
+window.onload = function() {
+  initFirebase();
+  checkAdminMode();
+};
+</script>
+</body>
+</html>

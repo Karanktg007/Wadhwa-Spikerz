@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volleyball Team Balancer</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.admin-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.admin-modal-content {
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+}
+#adminBtn, #exitAdminBtn {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 999;
+}
+#exitAdminBtn {
+  display: none;
+  background: #ef4444;
+}
+</style>
+</head>
+<body>
+
+<button id="adminBtn" class="primary" onclick="showAdminLogin()" style="opacity: 0.9;">Admin Login</button>
+<button id="exitAdminBtn" class="primary" onclick="exitAdminMode()">Exit Admin</button>
+
+<div id="adminModal" class="admin-modal">
+  <div class="admin-modal-content card">
+    <h2>Admin Login</h2>
+    <input type="password" id="adminPassword" placeholder="Enter admin password" maxlength="50" onkeypress="if(event.key==='Enter') verifyAdmin()">
+    <button class="primary" onclick="verifyAdmin()">Unlock</button>
+    <p id="adminError" style="color: #ef4444; margin-top: 10px; display: none;">Incorrect password</p>
+  </div>
+</div>
+
+<div class="container">
+  <h1>🏐 Wadhwa Meadows Volleyball Pro's</h1>
+
+  <div class="card" id="addPlayerCard">
+    <h2>Add Player</h2>
+    <input id="name" placeholder="Name">
+    <select id="role">
+      <option>Attacker</option>
+      <option>Defender</option>
+      <option>All-Rounder</option>
+    </select>
+
+    <div class="grid">
+      <input type="number" id="speed" placeholder="Speed">
+      <input type="number" id="jump" placeholder="Jump">
+      <input type="number" id="power" placeholder="Power">
+      <input type="number" id="acc" placeholder="Acceleration">
+      <input type="number" id="service" placeholder="Service">
+      <input type="number" id="accuracy" placeholder="Accuracy">
+    </div>
+
+    <button class="primary" onclick="addPlayer()">Add Player</button>
+  </div>
+
+  <div class="card">
+    <h2>Players</h2>
+    <button onclick="selectAll()">Select All</button>
+    <div id="players"></div>
+  </div>
+
+  <div class="card">
+    <h2>Teams</h2>
+    <select id="teamCount">
+      <option value="2">2 Teams</option>
+      <option value="3">3 Teams</option>
+      <option value="4">4 Teams</option>
+      <option value="5">5 Teams</option>
+    </select>
+
+    <div class="btn-row">
+      <button class="primary" onclick="generateTeams()">Generate</button>
+      <button onclick="shuffleTeams()">Shuffle</button>
+    </div>
+
+    <div id="teams" class="team-grid"></div>
+  </div>
+</div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+<script>
+let firebaseReady = false;
+
+function initApp() {
+  firebaseReady = initFirebase();
+
+  if (firebaseReady) {
+    document.body.style.opacity = "1";
+  } else {
+    document.body.style.opacity = "0.7";
+    document.getElementById("players").innerHTML = '<div class="card"><p>Using local storage mode.<br>Load firebase-config.js with your credentials for cloud sync.</p></div>';
+  }
+}
+
+function showAdminLogin() {
+  document.getElementById('adminPassword').value = '';
+  document.getElementById('adminError').style.display = 'none';
+  document.getElementById('adminModal').style.display = 'block';
+}
+
+function verifyAdmin() {
+  const password = document.getElementById('adminPassword').value;
+
+  if (password === ADMIN_CREDENTIALS.password) {
+    isAdmin = true;
+    localStorage.setItem("volleyball_isAdmin", "true");
+    document.getElementById('adminModal').style.display = 'none';
+    document.getElementById('adminBtn').style.display = 'none';
+    document.getElementById('exitAdminBtn').style.display = 'block';
+    alert("Admin mode enabled! You can now add, edit, and delete players.");
+    loadPlayers();
+  } else {
+    document.getElementById('adminError').style.display = 'block';
+  }
+}
+
+function exitAdminMode() {
+  isAdmin = false;
+  localStorage.setItem("volleyball_isAdmin", "false");
+  document.getElementById('adminBtn').style.display = 'block';
+  document.getElementById('exitAdminBtn').style.display = 'none';
+  alert("Exited admin mode");
+}
+
+// Load players from cloud/Firebase or localStorage
+async function loadPlayers() {
+  if (db) {
+    const loaded = await loadPlayersFromDB();
+    if (loaded.length > 0) {
+      players = loaded;
+      selected = new Set(selected.filter(idx => idx < players.length));
+      renderPlayers();
+
+      // Start real-time listener
+      startRealtimeUpdates((updatedPlayers) => {
+        players = updatedPlayers;
+        renderPlayers();
+      });
+    }
+  }
+}
+
+// Initialize on page load
+window.onload = function() {
+  initApp();
+
+  // Check if already in admin mode
+  const storedAdmin = localStorage.getItem("volleyball_isAdmin") === "true";
+  if (storedAdmin) {
+    isAdmin = true;
+    document.getElementById('adminBtn').style.display = 'none';
+    document.getElementById('exitAdminBtn').style.display = 'block';
+  }
+
+  // Call original onload if exists
+  const originalOnload = window.onload;
+  if (originalOnload) {
+    if (typeof originalOnload === 'function') {
+      // Merge with existing onload
+      window.onload = function() {
+        if (firebaseReady && db) {
+          loadPlayers();
+        } else {
+          // Fallback to localStorage
+          try {
+            let data = localStorage.getItem("players");
+            if (data) {
+              players = JSON.parse(data);
+              renderPlayers();
+            }
+          } catch (e) {
+            console.error("Error loading from localStorage:", e);
+          }
+        }
+      };
+    }
+  }
+};
+</script>
+</body>
+</html>

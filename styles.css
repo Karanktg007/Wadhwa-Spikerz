@@ -1,0 +1,157 @@
+body {
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+h2{
+    color: azure;
+    font-family: 'Gotham';
+
+}
+.player-text {
+  white-space: nowrap;
+  flex: 1;
+}
+
+.card {
+  background: #1e293b;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+input, select {
+  width: 100%;
+  padding: 8px;
+  margin: 5px 0;
+  border-radius: 8px;
+  border: none;
+  background: #334155;
+  color: white;
+}
+
+button {
+  padding: 8px 12px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #475569;
+  color: white;
+}
+
+button.primary {
+  background: #3b82f6;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.player {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #334155;
+  padding: 8px;
+  border-radius: 8px;
+  margin-top: 5px;
+}
+
+.player button {
+  margin-left: 5px;
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.team {
+  background: #334155;
+  padding: 10px;
+  border-radius: 10px;
+}
+.player {
+  background: #334155;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+.player-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.player-name {
+  margin-left: 8px;
+}
+
+.rating {
+  font-weight: bold;
+  background: #22c55e;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.player-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 8px;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.player-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+.player-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.player-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.player-name {
+  font-size: 15px;
+}
+
+input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+}
+
+.player-stats span {
+  font-size: 12px;
+}
+
+.rating {
+  font-size: 14px;
+  font-weight: bold;
+}
