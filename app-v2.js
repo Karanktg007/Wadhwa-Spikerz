@@ -385,6 +385,6 @@ function showPlayerDetails(i) {
   if (!p) return;
 
   alert(`${p.name}\n\nPrimary: ${p.positions.primary}\nSecondary: ${p.positions.secondary?.join(', ') || 'None'}\n\nRatings:\n` +
-    Object.entries(p.ratings).map(([pos, rating]) => `${pos}: ${rating || 'N/A'`).join('\n')
+    Object.entries(p.ratings).map(([pos, rating]) => `${pos}: ${rating || 'N/A'}`).join('\n')
   );
 }
