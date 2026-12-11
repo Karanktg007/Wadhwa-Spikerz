@@ -2,94 +2,14 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Volleyball Team Balancer v2</title>
-<link rel="stylesheet" href="styles.css">
+<title>Volleyball Team Balancer</title>
+<link rel="stylesheet" href="styles.css?v=3.0">
 <style>
-.admin-modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.7);
-  display: none;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
-}
-.admin-modal-content {
-  background: #1e293b;
-  padding: 25px;
-  border-radius: 12px;
-  text-align: center;
-  width: 90%;
-  max-width: 400px;
-}
-#adminBtn, #exitAdminBtn {
-  position: fixed;
-  top: 15px;
-  right: 15px;
-  z-index: 999;
-}
-#exitAdminBtn {
-  display: none;
-  background: #ef4444;
-}
-.slider-container {
-  margin-top: 8px;
-  margin-bottom: 12px;
-}
-.skill-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 6px;
-}
-.skill-label {
-  font-size: 13px;
-  width: 80px;
-}
-.skill-value {
-  font-size: 14px;
-  width: 35px;
-  text-align: center;
-  font-weight: bold;
-}
-.skill-input {
-  flex: 1;
-  margin: 0 8px;
-}
-.position-badge {
-  display: inline-block;
-  padding: 4px 8px;
-  border-radius: 12px;
-  font-size: 11px;
-  font-weight: bold;
-  margin: 2px;
-  background: #3b82f6;
-  color: white;
-}
-.position-badge.secondary {
-  background: #64748b;
-}
-.skill-section {
-  margin: 15px 0;
-  padding: 12px;
-  background: #334155;
-  border-radius: 8px;
-}
-.section-title {
-  font-size: 14px;
-  font-weight: bold;
-  margin-bottom: 8px;
-  color: #cbd5e1;
-}
-.position-selector {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 15px;
-}
+.admin-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: none; justify-content: center; align-items: center; z-index: 1000; }
+.admin-modal-content { background: #1e293b; padding: 25px; border-radius: 12px; text-align: center; width: 90%; max-width: 400px; }
+#adminBtn, #exitAdminBtn { position: fixed; top: 15px; right: 15px; z-index: 999; }
+#exitAdminBtn { display: none; background: #ef4444; }
+.skill-container { display: grid; gap: 10px; margin: 10px 0; }
 </style>
 </head>
 <body>
@@ -100,244 +20,74 @@
 <div id="adminModal" class="admin-modal">
   <div class="admin-modal-content card">
     <h2>Admin Login</h2>
-    <input type="password" id="adminPassword" placeholder="Enter admin password" onkeypress="if(event.key==='Enter') verifyAdmin()">
+    <input type="password" id="adminPassword" placeholder="Enter password">
     <button class="primary" onclick="verifyAdmin()">Unlock</button>
-    <p id="adminError" style="color: #ef4444; margin-top: 10px; display: none;">Incorrect password</p>
   </div>
 </div>
 
 <div class="container">
   <h1>🏐 Wadhwa Meadows Volleyball Pro's</h1>
-
-  <!-- Add Player Form (Visible only to Admin) -->
-  <div class="card" id="addPlayerCard">
-    <h2>Add Player</h2>
-    <input type="text" id="name" placeholder="Player Name">
-
-    <!-- Positions -->
-    <div style="margin: 10px 0;">
-      <label style="font-size: 14px; margin-bottom: 5px;">Primary Position:</label>
-      <select id="primaryPosition">
-        <option value="">Select...</option>
-        <option value="OH">OH - Outside Hitter</option>
-        <option value="MB">MB - Middle Blocker</option>
-        <option value="OPP">OPP - Opposite Hitter</option>
-        <option value="S">S - Setter</option>
-        <option value="L">L - Libero</option>
-      </select>
-    </div>
-
-    <div style="margin: 10px 0;">
-      <label style="font-size: 14px; margin-bottom: 5px;">Secondary Positions (multiple allowed):</label>
-      <div class="position-selector">
-        <label><input type="checkbox" value="OH" class="secondary-pos"> OH</label>
-        <label><input type="checkbox" value="MB" class="secondary-pos"> MB</label>
-        <label><input type="checkbox" value="OPP" class="secondary-pos"> OPP</label>
-        <label><input type="checkbox" value="S" class="secondary-pos"> S</label>
-        <label><input type="checkbox" value="L" class="secondary-pos"> L</label>
-      </div>
-    </div>
-
-    <!-- Skill Sliders -->
-    <div class="skill-section">
-      <div class="section-title">Core Skills (0-10)</div>
-
-      <div class="slider-container">
-        <div class="skill-row">
-          <span class="skill-label">Service</span>
-          <input type="number" id="skill-service" min="0" max="10" step="0.5" value="5">
-          <span class="skill-value" id="val-service">5.0</span>
-        </div>
-        <input type="range" id="slider-service" min="0" max="10" step="0.5" value="5" class="skill-input" oninput="document.getElementById('skill-service').value=this.value; document.getElementById('val-service').innerText=this.value;">
-      </div>
-
-      <div class="slider-container">
-        <div class="skill-row">
-          <span class="skill-label">Passing</span>
-          <input type="number" id="skill-passing" min="0" max="10" step="0.5" value="5">
-          <span class="skill-value" id="val-passing">5.0</span>
-        </div>
-        <input type="range" id="slider-passing" min="0" max="10" step="0.5" value="5" class="skill-input" oninput="document.getElementById('skill-passing').value=this.value; document.getElementById('val-passing').innerText=this.value;">
-      </div>
-
-      <div class="slider-container">
-        <div class="skill-row">
-          <span class="skill-label">Setting</span>
-          <input type="number" id="skill-setting" min="0" max="10" step="0.5" value="5">
-          <span class="skill-value" id="val-setting">5.0</span>
-        </div>
-        <input type="range" id="slider-setting" min="0" max="10" step="0.5" value="5" class="skill-input" oninput="document.getElementById('skill-setting').value=this.value; document.getElementById('val-setting').innerText=this.value;">
-      </div>
-
-      <div class="slider-container">
-        <div class="skill-row">
-          <span class="skill-label">Attack</span>
-          <input type="number" id="skill-attack" min="0" max="10" step="0.5" value="5">
-          <span class="skill-value" id="val-attack">5.0</span>
-        </div>
-        <input type="range" id="slider-attack" min="0" max="10" step="0.5" value="5" class="skill-input" oninput="document.getElementById('skill-attack').value=this.value; document.getElementById('val-attack').innerText=this.value;">
-      </div>
-
-      <div class="slider-container">
-        <div class="skill-row">
-          <span class="skill-label">Placement</span>
-          <input type="number" id="skill-placement" min="0" max="10" step="0.5" value="5">
-          <span class="skill-value" id="val-placement">5.0</span>
-        </div>
-        <input type="range" id="slider-placement" min="0" max="10" step="0.5" value="5" class="skill-input" oninput="document.getElementById('skill-placement').value=this.value; document.getElementById('val-placement').innerText=this.value;">
-      </div>
-
-      <div class="slider-container">
-        <div class="skill-row">
-          <span class="skill-label">Blocking</span>
-          <input type="number" id="skill-blocking" min="0" max="10" step="0.5" value="5">
-          <span class="skill-value" id="val-blocking">5.0</span>
-        </div>
-        <input type="range" id="slider-blocking" min="0" max="10" step="0.5" value="5" class="skill-input" oninput="document.getElementById('skill-blocking').value=this.value; document.getElementById('val-blocking').innerText=this.value;">
-      </div>
-
-      <div class="slider-container">
-        <div class="skill-row">
-          <span class="skill-label">Defense</span>
-          <input type="number" id="skill-defense" min="0" max="10" step="0.5" value="5">
-          <span class="skill-value" id="val-defense">5.0</span>
-        </div>
-        <input type="range" id="slider-defense" min="0" max="10" step="0.5" value="5" class="skill-input" oninput="document.getElementById('skill-defense').value=this.value; document.getElementById('val-defense').innerText=this.value;">
-      </div>
-
-      <div class="slider-container">
-        <div class="skill-row">
-          <span class="skill-label">Coverage</span>
-          <input type="number" id="skill-coverage" min="0" max="10" step="0.5" value="5">
-          <span class="skill-value" id="val-coverage">5.0</span>
-        </div>
-        <input type="range" id="slider-coverage" min="0" max="10" step="0.5" value="5" class="skill-input" oninput="document.getElementById('skill-coverage').value=this.value; document.getElementById('val-coverage').innerText=this.value;">
-      </div>
-
-      <div class="slider-container">
-        <div class="skill-row">
-          <span class="skill-label">Mobility</span>
-          <input type="number" id="skill-mobility" min="0" max="10" step="0.5" value="5">
-          <span class="skill-value" id="val-mobility">5.0</span>
-        </div>
-        <input type="range" id="slider-mobility" min="0" max="10" step="0.5" value="5" class="skill-input" oninput="document.getElementById('skill-mobility').value=this.value; document.getElementById('val-mobility').innerText=this.value;">
-      </div>
-
-      <div class="slider-container">
-        <div class="skill-row">
-          <span class="skill-label">Awareness</span>
-          <input type="number" id="skill-game-awareness" min="0" max="10" step="0.5" value="5">
-          <span class="skill-value" id="val-game-awareness">5.0</span>
-        </div>
-        <input type="range" id="slider-game-awareness" min="0" max="10" step="0.5" value="5" class="skill-input" oninput="document.getElementById('skill-game-awareness').value=this.value; document.getElementById('val-game-awareness').innerText=this.value;">
-      </div>
-    </div>
-
-    <button class="primary" onclick="addPlayer()">Add Player</button>
+  <div id="addPlayerCard" class="card">
+    <!-- Form will be rendered here by app-v2.js -->
   </div>
-
-  <!-- Players List -->
   <div class="card">
     <h2>Players</h2>
-    <button onclick="selectAll()">Select All</button>
     <div id="players"></div>
   </div>
-
-  <!-- Teams Generator -->
   <div class="card">
     <h2>Teams</h2>
-    <select id="teamCount">
-      <option value="2">2 Teams</option>
-      <option value="3">3 Teams</option>
-      <option value="4">4 Teams</option>
-      <option value="5">5 Teams</option>
-    </select>
-
-    <div class="btn-row">
-      <button class="primary" onclick="generateTeams()">Generate</button>
-      <button onclick="shuffleTeams()">Shuffle</button>
-    </div>
-
-    <div id="teams" class="team-grid"></div>
+    <div id="teams"></div>
   </div>
 </div>
 
-<!-- Firebase SDK -->
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-<script src="skills.js"></script>
-<script src="firebase-config.js"></script>
-<script src="app-v2.js"></script>
+<script src="skills.js?v=3.0"></script>
+<script src="firebase-config.js?v=3.0"></script>
+<script src="app-v2.js?v=3.0"></script>
 <script>
-window.isAdmin = false;
+window.isAdmin = localStorage.getItem("volleyball_isAdmin") === "true";
 
-function showAdminLogin() {
-  document.getElementById('adminModal').style.display = 'flex';
-}
+function showAdminLogin() { document.getElementById('adminModal').style.display = 'flex'; }
 
 function verifyAdmin() {
   const password = document.getElementById('adminPassword').value;
   if (password === ADMIN_CREDENTIALS.password) {
     window.isAdmin = true;
     localStorage.setItem("volleyball_isAdmin", "true");
-    document.getElementById('adminModal').style.display = 'none';
-    document.getElementById('adminBtn').style.display = 'none';
-    document.getElementById('exitAdminBtn').style.display = 'block';
-    alert("Admin mode enabled!");
-    loadPlayers();
-  } else {
-    document.getElementById('adminError').style.display = 'block';
-  }
+    location.reload();
+  } else { alert("Incorrect password"); }
 }
 
 function exitAdminMode() {
   localStorage.setItem("volleyball_isAdmin", "false");
-  window.isAdmin = false;
-  document.getElementById('adminBtn').style.display = 'block';
-  document.getElementById('exitAdminBtn').style.display = 'none';
-  document.getElementById('addPlayerCard').style.display = 'block';
-  alert("Exited admin mode");
+  location.reload();
 }
 
-async function loadPlayers() {
-  if (typeof initFirebase === 'function') {
-    initFirebase();
-  }
-  if (typeof loadPlayersFromDB === 'function') {
-    const loaded = await loadPlayersFromDB();
-    if (loaded && loaded.length > 0) {
-      window.players = loaded;
-      renderPlayers();
-    }
-  }
-
-  // Hide add player card if not admin
-  if (!window.isAdmin) {
-    document.getElementById('addPlayerCard').style.display = 'none';
-  }
-}
-
-window.onload = function() {
-  window.isAdmin = localStorage.getItem("volleyball_isAdmin") === "true";
+// Ensure the app loads even if Firebase fails
+window.onload = async function() {
   if (window.isAdmin) {
     document.getElementById('adminBtn').style.display = 'none';
     document.getElementById('exitAdminBtn').style.display = 'block';
+  }
+  
+  // 1. Initialize
+  initFirebase();
+  
+  // 2. Load Players (Cloud fallback to Local)
+  if (db) {
+     const cloudData = await loadPlayersFromDB();
+     if (cloudData && cloudData.length > 0) {
+         window.players = cloudData;
+     } else {
+         window.players = JSON.parse(localStorage.getItem("volleyball_players") || "[]");
+     }
   } else {
-    document.getElementById('addPlayerCard').style.display = 'none';
+     window.players = JSON.parse(localStorage.getItem("volleyball_players") || "[]");
   }
-  loadPlayers();
+  
+  renderPlayers();
 };
-
-// Sync number inputs with range sliders
-document.addEventListener('input', function(e) {
-  if (e.target.classList.contains('skill-input')) {
-    const id = e.target.previousElementSibling?.querySelector('input[type="number"]')?.id || e.target.id.replace('slider-', 'skill-');
-    const numInput = document.getElementById(id);
-    const valSpan = document.getElementById(id.replace('skill-', 'val-'));
-    if (numInput) numInput.value = e.target.value;
-    if (valSpan) valSpan.innerText = parseFloat(e.target.value).toFixed(1);
-  }
-});
 </script>
 </body>
 </html>
