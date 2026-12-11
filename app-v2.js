@@ -8,18 +8,9 @@ window.selected = new Set();
 window.currentTeams = [];
 window.editIndex = -1;
 
-// Position-specific weights (same as in skills.js)
-const POSITION_WEIGHTS = {
-  OH: { attack: 30, passing: 20, placement: 15, defense: 15, service: 10, blocking: 10, mobility: 5, gameAwareness: 5 },
-  MB: { blocking: 35, attack: 25, gameAwareness: 15, mobility: 10, setting: 10, service: 10 },
-  OPP: { attack: 30, blocking: 20, placement: 15, service: 10, mobility: 10, gameAwareness: 10, defense: 5 },
-  S: { setting: 40, gameAwareness: 20, passing: 15, defense: 10, service: 10, mobility: 5 },
-  L: { passing: 35, defense: 25, coverage: 20, gameAwareness: 15, mobility: 5 }
-};
-
-// Calculate position rating
+// Calculate position rating (uses POSITION_WEIGHTS from skills.js)
 function calculatePositionRating(player, position) {
-  const weights = POSITION_WEIGHTS[position];
+  const weights = typeof POSITION_WEIGHTS !== 'undefined' ? POSITION_WEIGHTS[position] : null;
   if (!weights) return null;
 
   let total = 0;
