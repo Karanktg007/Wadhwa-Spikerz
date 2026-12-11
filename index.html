@@ -308,6 +308,14 @@ function showAdminLogin() {
 function verifyAdmin() {
   const password = document.getElementById('adminPassword').value;
 
+  if (typeof ADMIN_CREDENTIALS === 'undefined') {
+    console.error('ADMIN_CREDENTIALS is not defined. Check firebase-config.js');
+    alert('Admin configuration error. Check console.');
+    return;
+  }
+
+  console.log('Verifying admin:', password, 'vs', ADMIN_CREDENTIALS.password);
+
   if (password === ADMIN_CREDENTIALS.password) {
     isAdmin = true;
     localStorage.setItem("volleyball_isAdmin", "true");
