@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Volleyball Team Balancer</title>
+<title>Volleyball Team Balancer v2</title>
 <link rel="stylesheet" href="styles.css">
 <style>
 .admin-modal {
@@ -35,6 +35,61 @@
   display: none;
   background: #ef4444;
 }
+.slider-container {
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+.skill-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.skill-label {
+  font-size: 13px;
+  width: 80px;
+}
+.skill-value {
+  font-size: 14px;
+  width: 35px;
+  text-align: center;
+  font-weight: bold;
+}
+.skill-input {
+  flex: 1;
+  margin: 0 8px;
+}
+.position-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: bold;
+  margin: 2px;
+  background: #3b82f6;
+  color: white;
+}
+.position-badge.secondary {
+  background: #64748b;
+}
+.skill-section {
+  margin: 15px 0;
+  padding: 12px;
+  background: #334155;
+  border-radius: 8px;
+}
+.section-title {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #cbd5e1;
+}
+.position-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 15px;
+}
 </style>
 </head>
 <body>
@@ -56,20 +111,136 @@
 
   <div class="card" id="addPlayerCard">
     <h2>Add Player</h2>
-    <input id="name" placeholder="Name">
-    <select id="role">
-      <option>Attacker</option>
-      <option>Defender</option>
-      <option>All-Rounder</option>
-    </select>
+    <input type="text" id="name" placeholder="Player Name">
 
-    <div class="grid">
-      <input type="number" id="speed" placeholder="Speed">
-      <input type="number" id="jump" placeholder="Jump">
-      <input type="number" id="power" placeholder="Power">
-      <input type="number" id="acc" placeholder="Acceleration">
-      <input type="number" id="service" placeholder="Service">
-      <input type="number" id="accuracy" placeholder="Accuracy">
+    <!-- Positions -->
+    <div style="margin: 10px 0;">
+      <label style="font-size: 14px; margin-bottom: 5px;">Primary Position:</label>
+      <select id="primaryPosition">
+        <option value="">Select...</option>
+        <option value="OH">OH - Outside Hitter</option>
+        <option value="MB">MB - Middle Blocker</option>
+        <option value="OPP">OPP - Opposite Hitter</option>
+        <option value="S">S - Setter</option>
+        <option value="L">L - Libero</option>
+      </select>
+    </div>
+
+    <div style="margin: 10px 0;">
+      <label style="font-size: 14px; margin-bottom: 5px;">Secondary Positions (multiple allowed):</label>
+      <div class="position-selector">
+        <label><input type="checkbox" value="OH" class="secondary-pos"> OH</label>
+        <label><input type="checkbox" value="MB" class="secondary-pos"> MB</label>
+        <label><input type="checkbox" value="OPP" class="secondary-pos"> OPP</label>
+        <label><input type="checkbox" value="S" class="secondary-pos"> S</label>
+        <label><input type="checkbox" value="L" class="secondary-pos"> L</label>
+      </div>
+    </div>
+
+    <!-- Physical Attributes -->
+    <div class="skill-section">
+      <div class="section-title">Physical Attributes</div>
+      <div class="slider-container">
+        <label>Height (cm): <input type="number" id="height" min="150" max="220" step="1" placeholder="180"></label>
+      </div>
+      <div class="slider-container">
+        <label>Jump/Reach (cm): <input type="number" id="jumpReach" min="250" max="350" step="1" placeholder="320"></label>
+      </div>
+    </div>
+
+    <!-- Skill Sliders -->
+    <div class="skill-section">
+      <div class="section-title">Core Skills (0-10)</div>
+
+      <div class="slider-container">
+        <div class="skill-row">
+          <span class="skill-label">Service</span>
+          <input type="number" id="skill-service" min="0" max="10" step="0.5" value="5">
+          <span class="skill-value" id="val-service">5.0</span>
+        </div>
+        <input type="range" id="slider-service" min="0" max="20" step="1" value="10" class="skill-input">
+      </div>
+
+      <div class="slider-container">
+        <div class="skill-row">
+          <span class="skill-label">Passing</span>
+          <input type="number" id="skill-passing" min="0" max="10" step="0.5" value="5">
+          <span class="skill-value" id="val-passing">5.0</span>
+        </div>
+        <input type="range" id="slider-passing" min="0" max="20" step="1" value="10" class="skill-input">
+      </div>
+
+      <div class="slider-container">
+        <div class="skill-row">
+          <span class="skill-label">Setting</span>
+          <input type="number" id="skill-setting" min="0" max="10" step="0.5" value="5">
+          <span class="skill-value" id="val-setting">5.0</span>
+        </div>
+        <input type="range" id="slider-setting" min="0" max="20" step="1" value="10" class="skill-input">
+      </div>
+
+      <div class="slider-container">
+        <div class="skill-row">
+          <span class="skill-label">Attack</span>
+          <input type="number" id="skill-attack" min="0" max="10" step="0.5" value="5">
+          <span class="skill-value" id="val-attack">5.0</span>
+        </div>
+        <input type="range" id="slider-attack" min="0" max="20" step="1" value="10" class="skill-input">
+      </div>
+
+      <div class="slider-container">
+        <div class="skill-row">
+          <span class="skill-label">Placement</span>
+          <input type="number" id="skill-placement" min="0" max="10" step="0.5" value="5">
+          <span class="skill-value" id="val-placement">5.0</span>
+        </div>
+        <input type="range" id="slider-placement" min="0" max="20" step="1" value="10" class="skill-input">
+      </div>
+
+      <div class="slider-container">
+        <div class="skill-row">
+          <span class="skill-label">Blocking</span>
+          <input type="number" id="skill-blocking" min="0" max="10" step="0.5" value="5">
+          <span class="skill-value" id="val-blocking">5.0</span>
+        </div>
+        <input type="range" id="slider-blocking" min="0" max="20" step="1" value="10" class="skill-input">
+      </div>
+
+      <div class="slider-container">
+        <div class="skill-row">
+          <span class="skill-label">Defense</span>
+          <input type="number" id="skill-defense" min="0" max="10" step="0.5" value="5">
+          <span class="skill-value" id="val-defense">5.0</span>
+        </div>
+        <input type="range" id="slider-defense" min="0" max="20" step="1" value="10" class="skill-input">
+      </div>
+
+      <div class="slider-container">
+        <div class="skill-row">
+          <span class="skill-label">Coverage</span>
+          <input type="number" id="skill-coverage" min="0" max="10" step="0.5" value="5">
+          <span class="skill-value" id="val-coverage">5.0</span>
+        </div>
+        <input type="range" id="slider-coverage" min="0" max="20" step="1" value="10" class="skill-input">
+      </div>
+
+      <div class="slider-container">
+        <div class="skill-row">
+          <span class="skill-label">Mobility</span>
+          <input type="number" id="skill-mobility" min="0" max="10" step="0.5" value="5">
+          <span class="skill-value" id="val-mobility">5.0</span>
+        </div>
+        <input type="range" id="slider-mobility" min="0" max="20" step="1" value="10" class="skill-input">
+      </div>
+
+      <div class="slider-container">
+        <div class="skill-row">
+          <span class="skill-label">Awareness</span>
+          <input type="number" id="skill-game-awareness" min="0" max="10" step="0.5" value="5">
+          <span class="skill-value" id="val-game-awareness">5.0</span>
+        </div>
+        <input type="range" id="slider-game-awareness" min="0" max="20" step="1" value="10" class="skill-input">
+      </div>
     </div>
 
     <button class="primary" onclick="addPlayer()">Add Player</button>
@@ -102,10 +273,12 @@
 <!-- Firebase SDK -->
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="skills.js"></script>
 <script src="firebase-config.js"></script>
-<script src="app.js"></script>
+<script src="app-v2.js"></script>
 <script>
 let firebaseReady = false;
+let isAdmin = false;
 
 function initApp() {
   firebaseReady = initFirebase();
@@ -115,6 +288,14 @@ function initApp() {
   } else {
     document.body.style.opacity = "0.7";
     document.getElementById("players").innerHTML = '<div class="card"><p>Using local storage mode.<br>Load firebase-config.js with your credentials for cloud sync.</p></div>';
+  }
+
+  // Check if already in admin mode
+  const storedAdmin = localStorage.getItem("volleyball_isAdmin") === "true";
+  isAdmin = storedAdmin;
+  if (isAdmin) {
+    document.getElementById('adminBtn').style.display = 'none';
+    document.getElementById('exitAdminBtn').style.display = 'block';
   }
 }
 
@@ -153,55 +334,20 @@ async function loadPlayers() {
   if (db) {
     const loaded = await loadPlayersFromDB();
     if (loaded.length > 0) {
-      players = loaded;
-      selected = new Set(selected.filter(idx => idx < players.length));
+      window.players = loaded;
+      window.selected = new Set(window.selected.filter(idx => idx < loaded.length));
       renderPlayers();
 
       // Start real-time listener
       startRealtimeUpdates((updatedPlayers) => {
-        players = updatedPlayers;
+        window.players = updatedPlayers;
         renderPlayers();
       });
     }
   }
 }
 
-// Initialize on page load
-window.onload = function() {
-  initApp();
-
-  // Check if already in admin mode
-  const storedAdmin = localStorage.getItem("volleyball_isAdmin") === "true";
-  if (storedAdmin) {
-    isAdmin = true;
-    document.getElementById('adminBtn').style.display = 'none';
-    document.getElementById('exitAdminBtn').style.display = 'block';
-  }
-
-  // Call original onload if exists
-  const originalOnload = window.onload;
-  if (originalOnload) {
-    if (typeof originalOnload === 'function') {
-      // Merge with existing onload
-      window.onload = function() {
-        if (firebaseReady && db) {
-          loadPlayers();
-        } else {
-          // Fallback to localStorage
-          try {
-            let data = localStorage.getItem("players");
-            if (data) {
-              players = JSON.parse(data);
-              renderPlayers();
-            }
-          } catch (e) {
-            console.error("Error loading from localStorage:", e);
-          }
-        }
-      };
-    }
-  }
-};
+window.onload = initApp;
 </script>
 </body>
 </html>

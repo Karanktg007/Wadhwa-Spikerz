@@ -1,16 +1,27 @@
+/* Base styles */
+* {
+  box-sizing: border-box;
+}
+
 body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  margin: 0;
+  padding: 20px;
 }
 
 h1 {
   text-align: center;
   margin-bottom: 15px;
+  color: #cbd5e1;
 }
 
-h2{
-    color: azure;
-    font-family: 'Gotham';
-
+h2 {
+  color: #e2e8f0;
+  margin: 0 0 10px 0;
 }
+
 .player-text {
   white-space: nowrap;
   flex: 1;
@@ -24,32 +35,49 @@ h2{
   box-shadow: 0 4px 20px rgba(0,0,0,0.3);
 }
 
-input, select {
+input[type="text"], input[type="number"], select, textarea {
   width: 100%;
-  padding: 8px;
+  padding: 10px 12px;
   margin: 5px 0;
   border-radius: 8px;
-  border: none;
+  border: 2px solid #334155;
   background: #334155;
   color: white;
+  font-size: 14px;
+}
+
+input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+input[type="text"]::placeholder, input[type="number"]::placeholder, textarea::placeholder {
+  color: #94a3b8;
 }
 
 button {
-  padding: 8px 12px;
-  margin-top: 8px;
+  padding: 10px 16px;
+  margin: 5px;
   border: none;
   border-radius: 8px;
   cursor: pointer;
   background: #475569;
   color: white;
+  font-size: 14px;
+  font-weight: 500;
+  transition: opacity 0.2s;
+}
+
+button:hover {
+  opacity: 0.85;
 }
 
 button.primary {
   background: #3b82f6;
 }
 
-button:hover {
-  opacity: 0.85;
+button.danger {
+  background: #ef4444;
 }
 
 .grid {
@@ -58,100 +86,288 @@ button:hover {
   gap: 8px;
 }
 
+/* Player Card */
 .player {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
   background: #334155;
-  padding: 8px;
-  border-radius: 8px;
-  margin-top: 5px;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 10px;
+  text-align: center;
 }
 
 .player button {
-  margin-left: 5px;
+  margin-top: 8px;
+  min-width: 80px;
 }
 
 .btn-row {
   display: flex;
   gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
+/* Team Grid */
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 10px;
   margin-top: 10px;
 }
 
 .team {
   background: #334155;
-  padding: 10px;
-  border-radius: 10px;
-}
-.player {
-  background: #334155;
   padding: 12px;
   border-radius: 10px;
-  margin-top: 10px;
+  border-left: 4px solid #3b82f6;
+}
+
+.team h3 {
+  margin: 0 0 10px 0;
+  color: #cbd5e1;
+  font-size: 16px;
 }
 
 .player-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-}
-
-.player-name {
-  margin-left: 8px;
-}
-
-.rating {
-  font-weight: bold;
-  background: #22c55e;
-  padding: 4px 8px;
-  border-radius: 6px;
-}
-
-.player-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin-top: 8px;
-  font-size: 13px;
-  opacity: 0.9;
-}
-
-.player-actions {
-  margin-top: 8px;
-  display: flex;
-  gap: 8px;
-}
-.player-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  width: 100%;
 }
 
 .player-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .player-name {
   font-size: 15px;
-}
-
-input[type="checkbox"] {
-  width: 16px;
-  height: 16px;
-}
-
-.player-stats span {
-  font-size: 12px;
+  font-weight: 500;
+  color: #e2e8f0;
 }
 
 .rating {
-  font-size: 14px;
   font-weight: bold;
+  background: #22c55e;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: white;
+}
+
+.player-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+  margin-top: 8px;
+  font-size: 11px;
+  opacity: 0.9;
+  color: #cbd5e1;
+}
+
+.player-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+/* Position Badge */
+.position-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: bold;
+  margin: 2px;
+  background: #3b82f6;
+  color: white;
+  border: 1px solid #475569;
+}
+
+.position-badge.secondary {
+  background: #64748b;
+}
+
+/* Skill Sliders */
+.slider-container {
+  margin: 8px 0;
+}
+
+.skill-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.skill-label {
+  font-size: 13px;
+  width: 70px;
+  color: #cbd5e1;
+}
+
+.skill-value {
+  font-size: 14px;
+  width: 35px;
+  text-align: center;
+  font-weight: bold;
+  color: #3b82f6;
+}
+
+.skill-input {
+  flex: 1;
+  margin: 0 8px;
+  height: 16px;
+  background: #334155;
+}
+
+/* Skill section styling */
+.skill-section {
+  margin: 15px 0;
+  padding: 12px;
+  background: #162447;
+  border-radius: 8px;
+  border: 1px solid #334155;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #cbd5e1;
+  border-bottom: 1px solid #334155;
+  padding-bottom: 5px;
+}
+
+/* Position Selector */
+.position-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 15px;
+  align-content: flex-start;
+}
+
+.position-selector label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+/* Admin Modal */
+.admin-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.admin-modal-content {
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+  animation: scaleIn 0.2s ease-out;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Admin buttons */
+#adminBtn, #exitAdminBtn {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 999;
+  min-width: 100px;
+}
+
+#exitAdminBtn {
+  display: none;
+  background: #ef4444;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-section {
+    padding: 8px;
+    margin: 8px 0;
+  }
+
+  .skill-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .skill-label, .skill-value {
+    width: auto;
+    margin-bottom: 4px;
+  }
+
+  .position-selector {
+    justify-content: center;
+  }
+}
+
+/* Rating History */
+.rating-history {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+/* Coverage rating display */
+.coverage-display {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+  padding: 8px;
+  background: #162447;
+  border-radius: 6px;
+}
+
+.coverage-item {
+  flex: 1;
+  min-width: 80px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.coverage-value {
+  font-weight: bold;
+  color: #3b82f6;
 }
